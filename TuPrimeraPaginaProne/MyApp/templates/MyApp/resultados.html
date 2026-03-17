@@ -1,0 +1,14 @@
+{% extends "MyApp/base.html" %}
+{% block content %}
+    <h3>Resultados para: "{{ titulo }}"</h3>
+    {% if posts %}
+        <ul>
+        {% for p in posts %}
+            <li><strong>{{ p.titulo }}</strong>: {{ p.sub_titulo }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No se encontraron coincidencias.</p>
+    {% endif %}
+    <a href="{% url 'buscar_post' %}" class="btn btn-secondary">Volver a buscar</a>
+{% endblock %}

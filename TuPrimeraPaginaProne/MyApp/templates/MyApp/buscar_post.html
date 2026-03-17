@@ -1,0 +1,8 @@
+{% extends "MyApp/base.html" %}
+{% block content %}
+    <h3>Buscar Post por Título</h3>
+    <form action="{% url 'resultados_busqueda' %}" method="GET">
+        <input type="text" name="titulo" placeholder="Ej: Zelda" required>
+        <button type="submit" class="btn btn-info">Buscar</button>
+    </form>
+{% endblock %}

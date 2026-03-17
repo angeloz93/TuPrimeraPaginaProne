@@ -1,0 +1,28 @@
+{% extends "MyApp/base.html" %}
+
+{% block content %}
+    <h2>Carga de Datos</h2>
+    <div class="row">
+        <div class="col-md-4 border p-3">
+            <h4>Nuevo Autor</h4>
+            <form method="POST"> {% csrf_token %}
+                {{ formAutor.as_p }}
+                <button type="submit" name="btnAutor" class="btn btn-primary">Guardar Autor</button>
+            </form>
+        </div>
+        <div class="col-md-4 border p-3">
+            <h4>Nueva Categoría</h4>
+            <form method="POST"> {% csrf_token %}
+                {{ formCat.as_p }}
+                <button type="submit" name="btnCategoria" class="btn btn-success">Guardar Categoría</button>
+            </form>
+        </div>
+        <div class="col-md-4 border p-3">
+            <h4>Nuevo Post</h4>
+            <form method="POST"> {% csrf_token %}
+                {{ formPost.as_p }}
+                <button type="submit" name="btnPost" class="btn btn-warning">Guardar Post</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}
